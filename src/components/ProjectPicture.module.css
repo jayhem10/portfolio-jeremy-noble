@@ -1,0 +1,31 @@
+.art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  background: radial-gradient(ellipse closest-side, #30369a60, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .layer, .art path { transition: transform 850ms var(--ease-out), stroke-dashoffset 1.4s var(--ease-out); }
+  .layer:first-of-type { transform: translateY(calc(var(--travel, 0) * 55px)); }
+  .layer:last-of-type { transform: translateY(calc(var(--travel, 0) * -55px)); }
+  .art:hover .layer:first-of-type { transform: translate(-29px, 36px); }
+  .art:hover .layer:last-of-type { transform: translate(29px, -36px); }
+  .art:hover > path { stroke-dashoffset: -105; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .ping { transform-origin:center; transform-box:fill-box; animation: ping 2.7s ease-out infinite; }
+  .ring { animation: unlock 12s linear infinite; }
+  .ring:nth-child(even) { animation-direction:reverse; }
+  .batch { animation: batch 2.4s ease-in-out infinite; }
+  .stream { animation: stream 2.4s linear infinite; }
+  .layer:first-of-type { animation: stack .95s var(--ease-out); }
+  .layer:last-of-type { animation: settle .95s var(--ease-out); }
+  @keyframes settle { from { opacity:.4; translate:0 30px; } }
+  @keyframes stack { from { opacity:.4; translate: 0 -30px; } to { opacity:1; translate:0 0; } }
+  @keyframes ping { from { transform:scale(.45); opacity:1; } to { transform:scale(1.8); opacity:0; } }
+  @keyframes unlock { to { stroke-dashoffset:276; } }
+  @keyframes batch { 50% { opacity:.12; } }
+  @keyframes stream { to { stroke-dashoffset:-60; } }
+}

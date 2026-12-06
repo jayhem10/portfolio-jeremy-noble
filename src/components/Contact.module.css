@@ -1,0 +1,77 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at right bottom, #20234c, #0e101d 60%);
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  gap: var(--s-4);
+  padding-block: clamp(5rem, 14vw, 11rem) clamp(4rem, 9vw, 7rem);
+}
+
+.title {
+  font-size: clamp(3.5rem, 2rem + 6.7vw, 9.75rem);
+  font-weight: 460;
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+
+.text {
+  max-width: 34ch;
+  color: var(--fg-soft);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.45;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  padding-top: var(--s-3);
+}
+
+.fragment {
+  position: absolute;
+  aspect-ratio: 1;
+  pointer-events: none;
+  width: min(60vw, 1190px);
+  right: -7%;
+  top: 50%;
+  transform: translateY(-42%) rotate(-11deg);
+  opacity: 0.92;
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 899px) {
+  .fragment { right: -12%; opacity: 0.55; }
+  .inner { padding-right: 18%; }
+}
+
+@media (max-width: 580px) {
+  .title { font-size: clamp(3rem, 13.5vw, 5rem); }
+  .inner { padding: 4.5rem var(--margin) 15rem; }
+  .fragment { top: auto; bottom: -25vw; opacity: .83; width: 92vw; right: -10%; transform: rotate(-28deg); }
+  .links { flex-direction: column; align-items: flex-start; }
+}
+
+.title em { color: var(--accent); letter-spacing: -0.04em; font-size: 1.17em; }
+
+.signature { width: clamp(5rem,9vw,9rem); fill:none; stroke:#b7bcff; stroke-linecap:round; stroke-linejoin:round; stroke-width:3; }
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .section { view-timeline-name: --closing; }
+    .signature path { stroke-dasharray:1; animation: sign linear both; animation-timeline: --closing; animation-range: entry 16% entry 82%; }
+    @keyframes sign { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  }
+}
+
+.section:focus { outline: none; }
+.passage {
+  position:fixed; inset:0; z-index:100;
+  width:100%; height:100%; background:var(--paper);
+  pointer-events:none;
+}
+.passage[hidden] { display:none; }

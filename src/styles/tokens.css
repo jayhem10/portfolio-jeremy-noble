@@ -1,0 +1,87 @@
+/*
+ * Design tokens. Breakpoints (kept literal in media queries):
+ *   mobile  ≤ 767px · tablet 768–1151px · desktop ≥ 1152px
+ */
+:root {
+  --paper: #080910;
+  --ink: #f5f5fb;
+  --ink-soft: #b7b9ca;
+  --accent: #b5b6ff;
+  --rule: rgb(226 229 255 / 0.16);
+  --plum: #0e101d;
+  --plum-fg: #f5f5fb;
+  --plum-fg-soft: #c8cadd;
+  --accent-light: #c5c7ff;
+  --plum-rule: rgb(234 232 255 / 0.16);
+
+  /* Contextual roles (re-mapped by .on-plum) */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --hl: var(--accent);
+  --line: var(--rule);
+  --focus: var(--accent);
+
+  /* Type */
+  --font-display: var(--font-geist), system-ui, sans-serif;
+  --font-text: var(--font-geist), 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.1875rem);
+  --text-small: 0.875rem;
+  --leading: 1.55;
+  --measure: 55ch;
+
+  /* Space scale: 8, 12, 16, 24, 32, 48, 64, 96 */
+  --s-1: 0.5rem;
+  --s-2: 0.75rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2rem;
+  --s-6: 3rem;
+  --s-7: 4rem;
+  --s-8: 6rem;
+
+  /* Layout */
+  --container: 1920px;
+  --margin: clamp(16px, 5vw, 24px);
+  --cols: 4;
+  --col-gap: var(--s-3);
+  --header-h: 4rem;
+  --section-space: var(--s-8);
+  --tap: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 160ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --margin: clamp(32px, 4vw, 48px);
+    --cols: 8;
+    --col-gap: var(--s-4);
+    --header-h: 5.25rem;
+  }
+}
+
+@media (min-width: 1152px) {
+  :root {
+    --margin: clamp(52px, 6.1vw, 120px);
+    --cols: 12;
+    --col-gap: var(--s-4);
+    --section-space: clamp(6rem, 9vw, 9rem);
+  }
+}
+
+.on-plum {
+  --bg: var(--plum);
+  --fg: var(--plum-fg);
+  --fg-soft: var(--plum-fg-soft);
+  --hl: var(--accent-light);
+  --line: var(--plum-rule);
+  --focus: var(--accent-light);
+
+  background: var(--bg);
+  color: var(--fg);
+}
