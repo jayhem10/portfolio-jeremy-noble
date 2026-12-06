@@ -1,4 +1,5 @@
 // Scroll is the camera coordinate. Reversing or skipping stages follows the same path.
+// `time` (seconds) adds a slow idle drift: sway, breathing and depth parallax.
 export function createFlight(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
@@ -15,7 +16,7 @@ export function createFlight(canvas: HTMLCanvasElement) {
     canvas.width = Math.round(canvas.clientWidth * ratio)
     canvas.height = Math.round(canvas.clientHeight * ratio)
   }
-  function draw(position: number) {
+  function draw(position: number, time = 0) {
     if (!ctx) return
     const { width, height } = canvas
     const scale = Math.min(width, height * 1.19) / 700
@@ -23,18 +24,21 @@ export function createFlight(canvas: HTMLCanvasElement) {
     ctx.setTransform(scale, 0, 0, scale, width / 2, height / 2)
     ctx.clearRect(-width / scale, -height / scale, 2 * width / scale, 2 * height / scale)
     const speed = Math.sin(Math.PI * position) ** 2
+    const sway = Math.sin(time * .35) * .07
+    const breathe = 1 + Math.sin(time * .5) * .03
+    const parallax = Math.sin(time * .42) * 18
     const colors = ['#111875', '#363be7', '#7051cb']
     for (let layer = Math.floor(position); layer <= Math.ceil(position); layer++) {
       const distance = position - layer
-      const zoom = Math.exp(distance * 2.9)
+      const zoom = Math.exp(distance * 2.9) * breathe
       const alpha = 1 - Math.abs(distance)
-      const angle = layer * 1.21 + distance * .85 - .5
+      const angle = layer * 1.21 + distance * .85 - .5 + sway
       const cos = Math.cos(angle), sin = Math.sin(angle)
       for (const star of stars) {
         const depth = zoom * Math.exp(star.z * distance * 1.4)
         const u = star.x * 318 * depth
         const v = (star.y * (170 + 37 * Math.cos(layer * 2)) + star.z * 28) * depth
-        const x = u * cos - v * sin + Math.sin(position * 2) * 56 * (1 + star.z)
+        const x = u * cos - v * sin + Math.sin(position * 2) * 56 * (1 + star.z) + parallax * star.z
         const y = (u * sin + v * cos) * .84 + 24 * Math.sin(position * 3)
         const edge = 1 - (x / 352) ** 2 - (y / 287) ** 2
         if (edge <= 0) continue

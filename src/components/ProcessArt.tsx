@@ -1,14 +1,16 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { createFlight } from '@/lib/createFlight'
+import { useFlight } from '@/hooks/useFlight'
 import styles from './Architecture.module.css'
 
-/** On phones, the reading line sits a quarter of the way down the screen. */
-const READING_LINE = 0.25
-
+/** The section flight: beside the steps on desktop, behind the section title on phones. */
 export function ProcessArt() {
+  // The flight only draws on the canvas; measuring adjusts the surrounding layout, so it keeps its own ref.
   const ref = useRef<HTMLCanvasElement>(null)
+  const flight = useRef<HTMLCanvasElement>(null)
+  const position = useRef(0)
+  useFlight(flight, () => position.current)
 
   useEffect(() => {
     const canvas = ref.current
@@ -17,25 +19,22 @@ export function ProcessArt() {
     if (!canvas || !stage || !(list instanceof HTMLOListElement)) return
     const steps = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'))
     const links = stage.querySelectorAll('nav a')
-    const flight = createFlight(canvas)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const compact = matchMedia('(max-width: 899px), (max-height: 600px)')
-    // Phones read the steps one after another, with the flight behind the section title.
-    const linear = matchMedia('(max-width: 899px)')
+    const phone = matchMedia('(max-width: 899px)')
     let frame = 0
     let active = -1
-    let visible = false
-    let lastPosition = NaN
     let offsets: number[] = []
 
-    // Scrolling past the title flies through the cloud: it forms as the title arrives and streaks away as it leaves.
+    // On phones the cloud forms as the title reaches the upper third, where it is read, and streaks away as it leaves.
     const titlePosition = () => {
       const box = stage.getBoundingClientRect()
-      return Math.max(-1, Math.min(1, -box.top / Math.max(1, box.height))) * 0.9
+      const offset = (innerHeight * 0.3 - (box.top + box.height / 2)) / innerHeight
+      return Math.max(-0.45, Math.min(0.45, offset * 1.1))
     }
 
     // Use the exact same destination for native anchor links, the flight and the selected number.
-    const render = () => {
+    const track = () => {
       frame = 0
       const positions = steps.map((step, i) => step.getBoundingClientRect().top - (offsets[i] ?? 0))
       const next = positions.findIndex(y => y > 0)
@@ -47,55 +46,36 @@ export function ProcessArt() {
       if (nearest !== active) {
         links[active]?.removeAttribute('aria-current')
         links[nearest]?.setAttribute('aria-current', 'step')
-        steps.forEach((step, i) => {
-          step.toggleAttribute('data-reached', i <= nearest)
-          step.toggleAttribute('data-current', i === nearest)
-        })
         active = nearest
       }
-      if (linear.matches) {
-        const box = list.getBoundingClientRect()
-        const fill = Math.max(0, Math.min(box.height, innerHeight * READING_LINE - box.top))
-        list.style.setProperty('--fill', fill + 'px')
-      }
-      const position = reduced.matches ? 0 : linear.matches ? titlePosition() : index
-      if (position === lastPosition) return
-      lastPosition = position
-      flight?.draw(position)
+      position.current = reduced.matches ? 0 : phone.matches ? titlePosition() : index
     }
     const schedule = () => {
-      if (visible && !frame) frame = requestAnimationFrame(render)
+      if (!frame) frame = requestAnimationFrame(track)
     }
     const measure = () => {
-      flight?.resize()
       const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-      const viewport = innerHeight - inset
+      const sticky = compact.matches && getComputedStyle(stage).position === 'sticky'
+      const overlap = sticky ? stage.getBoundingClientRect().height : 0
+      const viewport = innerHeight - inset - overlap
       const heights = steps.map(item => item.getBoundingClientRect().height)
       const gaps = heights.map(height => compact.matches ? 0 : Math.max(0, (viewport - height) / 2))
-      const reading = linear.matches ? innerHeight * READING_LINE : 0
-      offsets = gaps.map(gap => inset + gap + reading)
-      steps.forEach((step, i) => { step.style.scrollMarginTop = (gaps[i] ?? 0) + reading + 'px' })
+      offsets = gaps.map(gap => inset + overlap + gap)
+      steps.forEach((step, i) => { step.style.scrollMarginTop = overlap + (gaps[i] ?? 0) + 'px' })
       list.style.paddingTop = (gaps[0] ?? 0) + 'px'
       const room = viewport - (heights.at(-1) ?? 0)
-      list.style.paddingBottom = linear.matches ? '' : (compact.matches ? Math.max(40, room) : Math.max(0, room / 2)) + 'px'
-      lastPosition = NaN
-      render()
+      list.style.paddingBottom = compact.matches ? '' : Math.max(0, room / 2) + 'px'
+      track()
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = Boolean(entry?.isIntersecting)
-      if (visible) schedule()
-    })
     const resize = new ResizeObserver(measure)
     resize.observe(stage)
     steps.forEach(step => resize.observe(step))
-    observer.observe(stage.parentElement ?? list)
     reduced.addEventListener('change', measure)
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', measure)
     measure()
     return () => {
       cancelAnimationFrame(frame)
-      observer.disconnect()
       resize.disconnect()
       reduced.removeEventListener('change', measure)
       window.removeEventListener('scroll', schedule)
@@ -103,5 +83,9 @@ export function ProcessArt() {
     }
   }, [])
 
-  return <canvas ref={ref} className={styles.art} aria-hidden="true" />
+  const attach = (element: HTMLCanvasElement | null) => {
+    ref.current = element
+    flight.current = element
+  }
+  return <canvas ref={attach} className={styles.art} aria-hidden="true" />
 }

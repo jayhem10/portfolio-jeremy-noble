@@ -59,7 +59,8 @@ test.describe('home page (fr)', () => {
     await expect(page.locator('#homehub')).toContainText('Prototype en cours')
   })
 
-  test('the process index scrolls to the relevant step', async ({ page }) => {
+  test('the process index scrolls to the relevant step', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Phones read the steps in order without the index.')
     await page.goto('/#architecture')
     const index = page.getByRole('navigation', { name: 'Étapes de développement' })
     await expect(index.getByRole('link')).toHaveCount(6)

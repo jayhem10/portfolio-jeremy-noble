@@ -91,70 +91,28 @@
 }
 
 
-/*
- * Phones: one linear read. The flight fills the section title, then the steps follow a stardust
- * timeline that fills up to the reading line (--fill, set by ProcessArt).
- */
+/* Phones: the flight sits behind the section title, as in the hero; the steps follow in a plain vertical read. */
 @media (max-width: 899px) {
   .layout { display: block; }
   .stage {
     position: relative;
+    display: grid;
+    grid-template: auto / minmax(0, 1fr);
     height: auto;
-    grid-template-rows: auto auto;
-    row-gap: 1.4rem;
-    padding-block: 0;
+    padding-block: 2.5rem 0.5rem;
   }
+  .title { grid-area: 1 / 1; z-index: 1; align-self: center; font-size: clamp(2.6rem, 13vw, 4.4rem); }
   .art {
     grid-area: 1 / 1;
-    width: calc(100% + 2 * var(--margin));
-    height: clamp(20rem, 58svh, 30rem);
-    margin-inline: calc(-1 * var(--margin));
-    mask-image: linear-gradient(transparent, #000 12%, #000 62%, transparent);
+    justify-self: end;
+    width: min(80vw, 24rem);
+    height: min(80vw, 24rem);
+    margin-right: calc(-1 * var(--margin));
+    mask-image: radial-gradient(closest-side, #000 62%, transparent);
   }
-  .title {
-    grid-area: 1 / 1;
-    z-index: 1;
-    align-self: end;
-    font-size: clamp(2.6rem, 13vw, 4.4rem);
-  }
-  .index { max-width: none; width: 100%; }
-  .index a { justify-content: center; font-size: 0.82rem; }
-
-  .steps {
-    --rail: 0.55rem;
-    --indent: 2.2rem;
-    position: relative;
-    padding: 0.5rem 0 2.5rem var(--indent);
-  }
-  .steps::before, .steps::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: var(--rail);
-    width: 2px;
-  }
-  .steps::before { bottom: 0; background: radial-gradient(circle, #6f77d6 1px, transparent 1.4px) 0 0 / 2px 9px repeat-y; }
-  .steps::after {
-    height: var(--fill, 0px);
-    background: linear-gradient(#2832b4, #7051cb);
-    box-shadow: 0 0 12px #5b63ff;
-  }
-  .step { position: relative; min-height: 0; padding-block: 2.6rem; border: none; }
-  .number::before {
-    content: '';
-    position: absolute;
-    left: calc(var(--rail) + 1px - var(--indent));
-    width: 12px;
-    height: 12px;
-    margin-top: 0.2em;
-    translate: -50% 0;
-    border: 2px solid #6f77d6;
-    border-radius: 50%;
-    background: #dbdeff;
-    transition: background-color 300ms, border-color 300ms, box-shadow 300ms;
-  }
-  .step[data-reached] .number::before { background: #2832b4; border-color: #2832b4; }
-  .step[data-current] .number::before { box-shadow: 0 0 0 6px rgb(40 50 180 / 0.16), 0 0 18px #5b63ff; }
+  .index { display: none; }
+  .steps { padding-block: 0 2.5rem; }
+  .step { min-height: 0; padding-block: 2.8rem; }
   .step h3 { margin-block: 0.7rem 1rem; font-size: clamp(2.2rem, 10vw, 3.4rem); }
   .uses { margin-top: 1.35rem; gap: 1.15rem; }
 }
