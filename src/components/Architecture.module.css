@@ -68,62 +68,95 @@
 .uses { display: grid; gap: clamp(1.2rem, 2.8svh, 2.5rem); margin-top: clamp(1.8rem, 3.5svh, 3rem); }
 .uses dt { color: var(--blue); font-weight: 580; font-size: clamp(1.05rem, 1.45vw, 1.55rem); letter-spacing: -0.035em; }
 .uses dd { max-width: 42ch; margin-top: 0.16rem; color: #343758; line-height: 1.45; }
-@media (max-width: 899px), (max-height: 600px) {
+/* Short desktop windows: title, flight and index stack above the steps. */
+@media (min-width: 900px) and (max-height: 600px) {
   .layout { display: block; }
   .stage {
-    z-index: 2;
+    position: relative;
+    top: auto;
     height: auto;
     row-gap: 0;
     grid-template-columns: 1fr 32%;
     grid-template-rows: auto auto;
-    padding-block: 1.15rem 0;
-    background-color: #dbdeff;
+    padding-block: 2rem 0;
   }
   .title { font-size: clamp(2rem, min(10.3vw, 5.6svh), 3.6rem); }
   .art { height: min(28vw, 15svh, 9rem); }
   .index { grid-column: 1 / -1; max-width: none; width: 100%; }
   .index a { justify-content: center; font-size: 0.82rem; }
   .steps { padding-block: 0 2.5rem; }
-  .step { padding-block: 3.3rem; min-height: 0; scroll-margin-top: calc(5rem + min(28vw, 15svh, 9rem)); }
+  .step { padding-block: 3.3rem; min-height: 0; scroll-margin-top: 0; }
   .step h3 { margin-block: 0.7rem 1rem; }
   .uses { margin-top: 1.35rem; gap: 1.15rem; }
 }
-@media (max-height: 600px) {
-  .stage { position: relative; top: auto; padding-top: 2rem; }
-  .step { scroll-margin-top: 0; }
-}
+
 
 /*
- * Portrait phones: the index and a full-bleed band showing the flight stick under each other;
- * the steps scroll beneath and fade into the band.
+ * Phones: one linear read. The flight fills the section title, then the steps follow a stardust
+ * timeline that fills up to the reading line (--fill, set by ProcessArt).
  */
-@media (max-width: 899px) and (min-height: 601px) {
-  .layout { display: flex; flex-direction: column; }
-  .stage { display: contents; position: static; }
-  .title { order: 0; padding-top: 1.6rem; }
-  .index {
-    order: 1;
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    margin-top: 1rem;
-    background: #dbdeff;
+@media (max-width: 899px) {
+  .layout { display: block; }
+  .stage {
+    position: relative;
+    height: auto;
+    grid-template-rows: auto auto;
+    row-gap: 1.4rem;
+    padding-block: 0;
   }
   .art {
-    --band: clamp(12rem, 30svh, 18rem);
-    order: 2;
-    position: sticky;
-    top: var(--tap);
-    z-index: 2;
-    display: block;
+    grid-area: 1 / 1;
     width: calc(100% + 2 * var(--margin));
-    height: var(--band);
+    height: clamp(20rem, 58svh, 30rem);
     margin-inline: calc(-1 * var(--margin));
-    pointer-events: none;
-    background: #dbdeff;
-    mask-image: linear-gradient(#000 74%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 62%, transparent);
   }
-  .steps { order: 3; position: relative; z-index: 1; }
+  .title {
+    grid-area: 1 / 1;
+    z-index: 1;
+    align-self: end;
+    font-size: clamp(2.6rem, 13vw, 4.4rem);
+  }
+  .index { max-width: none; width: 100%; }
+  .index a { justify-content: center; font-size: 0.82rem; }
+
+  .steps {
+    --rail: 0.55rem;
+    --indent: 2.2rem;
+    position: relative;
+    padding: 0.5rem 0 2.5rem var(--indent);
+  }
+  .steps::before, .steps::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--rail);
+    width: 2px;
+  }
+  .steps::before { bottom: 0; background: radial-gradient(circle, #6f77d6 1px, transparent 1.4px) 0 0 / 2px 9px repeat-y; }
+  .steps::after {
+    height: var(--fill, 0px);
+    background: linear-gradient(#2832b4, #7051cb);
+    box-shadow: 0 0 12px #5b63ff;
+  }
+  .step { position: relative; min-height: 0; padding-block: 2.6rem; border: none; }
+  .number::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail) + 1px - var(--indent));
+    width: 12px;
+    height: 12px;
+    margin-top: 0.2em;
+    translate: -50% 0;
+    border: 2px solid #6f77d6;
+    border-radius: 50%;
+    background: #dbdeff;
+    transition: background-color 300ms, border-color 300ms, box-shadow 300ms;
+  }
+  .step[data-reached] .number::before { background: #2832b4; border-color: #2832b4; }
+  .step[data-current] .number::before { box-shadow: 0 0 0 6px rgb(40 50 180 / 0.16), 0 0 18px #5b63ff; }
+  .step h3 { margin-block: 0.7rem 1rem; font-size: clamp(2.2rem, 10vw, 3.4rem); }
+  .uses { margin-top: 1.35rem; gap: 1.15rem; }
 }
 
 @media (min-width: 900px) and (min-height: 601px) {
