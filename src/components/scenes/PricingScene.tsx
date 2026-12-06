@@ -60,7 +60,7 @@ export function PricingScene({ locale }: SceneProps) {
       </g>
       <g className={s.pop} style={at(0.7)}>
         <rect x="508" y="360" width="78" height="34" rx="17" className={s.bright} />
-        <text x="547" y="383" textAnchor="middle" fontSize="17" fontWeight="700" fill="#12162f">{formatPercent(locale, -0.12)}</text>
+        <text x="547" y="383" textAnchor="middle" fontSize="17" fontWeight="700" fill="#12162f">{formatPercent(locale, -0.12, true)}</text>
       </g>
     </g>
   )

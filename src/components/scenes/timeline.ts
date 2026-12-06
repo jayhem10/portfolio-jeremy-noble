@@ -14,8 +14,12 @@ export function formatPrice(locale: Locale, value: number) {
   return new Intl.NumberFormat(tags[locale], { style: 'currency', currency: 'EUR' }).format(value)
 }
 
-export function formatPercent(locale: Locale, value: number) {
-  return new Intl.NumberFormat(tags[locale], { style: 'percent', signDisplay: 'always' }).format(value)
+export function formatPercent(locale: Locale, value: number, signed = false) {
+  return new Intl.NumberFormat(tags[locale], { style: 'percent', signDisplay: signed ? 'always' : 'auto' }).format(value)
+}
+
+export function formatCelsius(locale: Locale, value: number) {
+  return new Intl.NumberFormat(tags[locale], { style: 'unit', unit: 'celsius', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value)
 }
 
 export function formatKilometres(locale: Locale, value: number) {

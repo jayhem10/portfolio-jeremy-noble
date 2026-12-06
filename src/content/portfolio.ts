@@ -237,11 +237,11 @@ const portfolio = {
       steps: [
         {
           label: { fr: 'Lumières', en: 'Lights' },
-          text: { fr: 'Depuis la tablette, une seule commande peut éteindre les ampoules et les prises Shelly avant de partir.', en: 'One tap on the tablet can switch off Shelly lights and plugs as you leave home.' },
+          text: { fr: 'Depuis la tablette, je règle l’intensité et la couleur des ampoules Shelly. Une seule commande éteint tout avant de partir.', en: 'From the tablet, I set the brightness and colour of Shelly bulbs. One tap switches everything off as you leave.' },
         },
         {
           label: { fr: 'Capteurs', en: 'Sensors' },
-          text: { fr: 'Un capteur envoie la température et l’humidité via une prise Bluetooth. HomeHub vous alerte si un seuil est dépassé.', en: 'A sensor sends temperature and humidity readings through a Bluetooth plug. HomeHub alerts you when a limit is exceeded.' },
+          text: { fr: 'Un capteur envoie la température et l’humidité en continu via une prise Bluetooth. Si l’humidité dépasse le seuil choisi, HomeHub envoie une alerte.', en: 'A sensor streams temperature and humidity through a Bluetooth plug. When humidity goes above the chosen limit, HomeHub sends an alert.' },
         },
         {
           label: { fr: 'Aspirateur', en: 'Vacuum' },

@@ -35,7 +35,6 @@
     linear-gradient(to right,transparent,black 13%,black 87%,transparent);
   mask-composite:intersect;
 }
-.home[data-step="0"] img { animation: dim 4s ease-in-out both; }
 .home svg { position:absolute; inset:0; width:100%; height:100%; }
 .play {
   position:absolute; display:flex; align-items:center; gap:.8em; bottom:0; left:6%; transform:translateY(40%);
@@ -49,7 +48,7 @@
 .controls button::after { position:absolute; bottom:-1px; left:0; width:100%; height:2px; background:var(--accent); content:''; transform:scaleX(0); transform-origin:left; transition: transform .4s; }
 .controls button[aria-pressed=true], .controls button:hover { color:white; }
 .controls button[aria-pressed=true]::after, .controls button:hover::after { transform:scaleX(1); }
-.controls button[data-playing=true]::after { animation:progress 5.6s linear both; }
+.controls button[data-playing=true]::after { animation:progress var(--loop) linear both; }
 .caption { margin-top:1.15rem; min-height:5.8em; color:var(--fg-soft); line-height:1.45; font-size:clamp(1rem,1.13vw,1.26rem); }
 .caption ul { display:flex; flex-wrap:wrap; gap:.6em; color:var(--accent); font-size:.94em; }
 .caption li + li::before { content:'/'; margin-right:.6em; opacity:.56; }
@@ -60,25 +59,24 @@
 .actions button span { margin-right:.25em; }
 .actions a span { color:var(--accent); }
 .collection { position:absolute; inset:0; overflow:visible; animation:appear .78s var(--ease-out) both; }
-.deal { animation:deal .9s var(--ease-out) both; }
-.line, .trace { stroke-dasharray:1; animation:draw 1.85s .2s var(--ease-out) both; }
-.trace { animation-duration:.8s; }
-.fill, .tag { animation:reveal .68s .7s var(--ease-out) both; }
 .wave { transform-box: fill-box; transform-origin:center; animation:wave 2s infinite both; }
-.lamp { mix-blend-mode:screen; animation:dim 4s both; }
-.robot { offset-path:path("M413 295L344 320L240 284L204 301L315 340"); offset-rotate:0deg; animation:clean 4s .35s var(--ease-in-out) both; }
-.sweep { stroke-dasharray:1; animation:draw 4s .35s var(--ease-in-out) both; }
-@keyframes dim { from { filter: brightness(1.14); } 60%, to { filter: brightness(.44); } }
+.intensity { mix-blend-mode:screen; }
+.tint { mix-blend-mode:color; }
+.level { transform-box:fill-box; transform-origin:left center; transform:scaleX(.7); }
 @keyframes wave { from { transform:scale(.45); opacity:1; } to { transform:scale(1.52); opacity:0; } }
-@keyframes clean { to { offset-distance:100%; } }
-@keyframes draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+/* Light level over one step: dimmed, raised, lowered, raised again, then everything is switched off. */
+@keyframes level { from { transform:scaleX(.25); } 12%, 30% { transform:scaleX(.9); } 38%, 55% { transform:scaleX(.45); } 62%, 76% { transform:scaleX(1); } 80%, to { transform:scaleX(0); } }
+@keyframes intensity { from { opacity:.3; } 12%, 30% { opacity:1; } 38%, 55% { opacity:.55; } 62%, 76% { opacity:1; } 80%, to { opacity:0; } }
+@keyframes lights-off { from, 76% { filter:brightness(1.08); } 82%, to { filter:brightness(.48); } }
 @keyframes progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 @keyframes reveal { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
 @keyframes appear { from { opacity:0; transform:scale(.72) rotate(-10deg); } }
-@keyframes deal { from { opacity:0; transform: translateY(80px) rotate(-24deg) scale(.45); } }
 @keyframes drift { to { rotate: 18deg; scale: 1.1; } }
 @media (prefers-reduced-motion:no-preference) {
   .galaxy { animation:drift 26s ease-in-out infinite alternate; }
+  .level { animation:level var(--loop) linear infinite; }
+  .intensity, .tint { animation:intensity var(--loop) linear infinite; }
+  .home[data-step="0"] img { animation:lights-off var(--loop) linear infinite; }
   .stage:has(.art[data-active=true]) .galaxy { opacity:.74; }
   @media (hover:hover) {
     .art:hover .cover { transform:perspective(1050px) rotateY(-4deg) rotateZ(1deg) scale(.96); }
@@ -116,7 +114,6 @@
   .actions:empty { display:none; }
   .home { width:106%; }
   .heading h3 { margin-bottom:0; }
-  .home svg text { font-size:18px; }
   .copy { display:grid; grid-template-columns:minmax(0,1fr); }
   .copy[data-active=true] .summary { visibility:hidden; }
   .summary, .copy[data-active=true] .caption { grid-area:1 / 1; }

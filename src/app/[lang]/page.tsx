@@ -33,7 +33,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
         <Hero content={content} dict={dict} />
         <SelectedWork projects={content.projects} locale={lang} dict={dict} />
         <Architecture phases={content.phases} dict={dict} />
-        <PersonalProjects projects={content.personal} dict={dict} />
+        <PersonalProjects projects={content.personal} locale={lang} dict={dict} />
         <McpProject project={content.mcp} dict={dict} />
         <Career career={content.career} dict={dict} />
         <Technologies groups={content.career.technologies} skills={content.career.skills} dict={dict} />

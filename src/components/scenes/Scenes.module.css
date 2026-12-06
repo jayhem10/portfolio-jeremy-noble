@@ -19,7 +19,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .scene { animation: timeline 11s linear infinite; }
+  .scene { animation: timeline var(--loop, 11s) linear infinite; }
 }
 
 @keyframes timeline {
@@ -28,7 +28,7 @@
 }
 
 /* Progress of an element within its own window, from 0 to 1. */
-.in, .pop, .grow, .slide, .comet, .fade, .between {
+.in, .pop, .grow, .rise, .draw, .along, .slide, .comet, .fade, .between {
   --p: clamp(0, (var(--t) - var(--at, 0)) / var(--span, 0.06), 1);
   --out: clamp(0, (0.985 - var(--t)) * 40, 1);
 }
@@ -47,6 +47,17 @@
   transform-box: fill-box;
   transform-origin: left center;
 }
+/* Grows upwards from its base. */
+.rise {
+  opacity: var(--out);
+  transform: scaleY(var(--p));
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+/* Draws a path normalised with pathLength="1". */
+.draw { opacity: var(--out); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p)); }
+/* Follows the CSS offset-path set on the element. */
+.along { offset-distance: calc(var(--p) * 100%); offset-rotate: 0deg; }
 .slide { transform: translate(calc(var(--p) * var(--dx, 0px)), calc(var(--p) * var(--dy, 0px))); }
 /* Visible from --at until --until. */
 .between { opacity: min(var(--p), clamp(0, (var(--until) - var(--t)) / 0.03, 1)); }

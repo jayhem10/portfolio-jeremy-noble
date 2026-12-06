@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type RefObject } from 'react'
 
-const STEP_DURATION = 5600
+/** Duration of one demo step, in milliseconds. The step visuals loop over the same duration. */
+export const STEP_DURATION = 5600
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
 /**

@@ -29,3 +29,13 @@ export function Badge({ x, y, start, warn = false, r = 12 }: { x: number; y: num
     </g>
   )
 }
+
+/** Swaps a value at each change point: `values[i]` is shown from `times[i]` until the next one. */
+export function Ticker({ x, y, values, times, className, anchor = 'start' }: {
+  x: number; y: number; values: string[]; times: number[]; className?: string; anchor?: 'start' | 'middle' | 'end'
+}) {
+  return values.map((value, i) => (
+    <text key={value} x={x} y={y} textAnchor={anchor} className={`${className ?? s.text} ${i === values.length - 1 ? s.in : s.between}`}
+      style={at(times[i]!, 0.02, i === values.length - 1 ? undefined : { '--until': times[i + 1]! })}>{value}</text>
+  ))
+}
