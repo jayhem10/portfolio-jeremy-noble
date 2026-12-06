@@ -1,7 +1,7 @@
 import localFont from 'next/font/local'
 
 const serif = localFont({
-  src: '../assets/fonts/InstrumentSerif-Italic.ttf',
+  src: '../assets/fonts/InstrumentSerif-Italic-Subset.woff2',
   variable: '--font-instrument',
   weight: '400',
   style: 'italic',

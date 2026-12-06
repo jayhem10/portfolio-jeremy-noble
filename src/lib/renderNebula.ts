@@ -80,10 +80,23 @@ function createProgram(gl: WebGL2RenderingContext) {
   return null
 }
 
-export function mountNebula(canvas: HTMLCanvasElement, data: ArrayBuffer, contact: boolean) {
+/**
+ * Returns a WebGL 2 context only when the GPU can render the cloud smoothly. Software renderers
+ * (no GPU, blocklisted drivers) are refused so these devices keep the still image.
+ */
+export function createNebulaContext(canvas: HTMLCanvasElement) {
+  return canvas.getContext('webgl2', {
+    alpha: false,
+    antialias: false,
+    powerPreference: 'low-power',
+    failIfMajorPerformanceCaveat: true,
+  })
+}
+
+export function mountNebula(gl: WebGL2RenderingContext, data: ArrayBuffer, contact: boolean) {
+  const canvas = gl.canvas as HTMLCanvasElement
   const frameBox = canvas.parentElement ?? canvas
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' })
-  if (!gl || !data.byteLength || data.byteLength % 8 !== 0) return
+  if (!data.byteLength || data.byteLength % 8 !== 0) return
   const program = createProgram(gl)
   if (!program) return
   const buffer = gl.createBuffer()

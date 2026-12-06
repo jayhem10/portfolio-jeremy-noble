@@ -8,7 +8,7 @@ const glyphs = (text, font, color, fontfile) => sharp({
 const art = await sharp('src/assets/media/nebula.webp').resize(610).png().toBuffer()
 const given = await glyphs('Jérémy', 'Helvetica 140', '#f5f5fb')
 const family = await glyphs('Noble', 'Instrument Serif Italic 164', '#b5b6ff',
-  path.resolve('src/assets/fonts/InstrumentSerif-Italic.ttf'))
+  path.resolve('src/assets/fonts/InstrumentSerif-Italic-Subset.woff2'))
 
 for (const [lang, label] of [['fr', 'Développeur full stack senior'], ['en', 'Senior full stack developer']]) {
   const role = await glyphs(label, 'Helvetica 28', '#dddff5')

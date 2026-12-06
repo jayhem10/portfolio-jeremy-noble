@@ -39,7 +39,7 @@ Avant le premier `pnpm test:e2e`, installer les navigateurs : `pnpm exec playwri
 Le nuage de points de l’accueil est précalculé. Les fichiers générés sont inclus dans le dépôt : aucun calcul n’est nécessaire au déploiement.
 
 - La nébuleuse est générée mathématiquement. Exécutez `pnpm media:nebula` puis `pnpm media:images` pour reconstruire les médias.
-- Les illustrations de MemCard et HomeHub ont été créées avec ImageGen. Les illustrations des réalisations sont produites en SVG dans `ProjectPicture.tsx`. Les polices Geist et Instrument Serif sont hébergées avec leurs licences dans `src/assets/fonts/`. Le sous-ensemble Geist se régénère avec `scripts/fonts/subset-fonts.py`.
+- Les illustrations de MemCard et HomeHub ont été créées avec ImageGen. Les illustrations des réalisations sont produites en SVG dans `ProjectPicture.tsx`. Les polices Geist et Instrument Serif sont hébergées avec leurs licences dans `src/assets/fonts/`. Les sous-ensembles WOFF2 se régénèrent avec `scripts/fonts/subset-fonts.py` à partir des paquets `geist` et `@fontsource/instrument-serif`.
 
 ## Déployer sur Vercel
 
@@ -53,9 +53,9 @@ Le nuage de points de l’accueil est précalculé. Les fichiers générés sont
 
 ## Architecture et contrôles
 
-La page assemble des composants serveur et réserve le JavaScript aux interactions.
+La page assemble des composants serveur et réserve le JavaScript aux interactions. Elle publie des données structurées schema.org (`Person` et `WebSite`, voir `src/lib/structuredData.ts`).
 
-- `Nebula` affiche l’image de repli puis lance `renderNebula` avec WebGL 2. Le rendu se met en pause hors champ. La réduction des animations conserve l’image fixe.
+- `Nebula` affiche l’image fixe (`NebulaStill`, partagée par tous les usages pour un seul téléchargement) puis lance `renderNebula` avec WebGL 2 à l’approche de la section. Sans GPU (rendu logiciel), le contexte est refusé et l’image fixe reste. Le rendu se met en pause hors champ. La réduction des animations conserve l’image fixe.
 - `WorkGallery` présente six réalisations sélectionnables avec des boutons radio natifs. Le choix reste accessible sans JavaScript.
 - `McpExplorer` présente cinq décisions de conception dans une carte à explorer librement. Les choix restent accessibles au clavier et sans JavaScript. Aucune requête ne part vers un serveur MCP réel.
 - `ProcessArt` mesure les titres et le bandeau fixe. Les mêmes positions servent aux liens, à l’étape sélectionnée et à la progression du tracé SVG.

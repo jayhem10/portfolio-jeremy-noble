@@ -4,11 +4,11 @@ import Image from 'next/image'
 import { useRef, type ReactNode } from 'react'
 import type { LocalizedPortfolio } from '@/content/portfolio'
 import type { Dictionary } from '@/i18n/dictionaries'
-import nebula from '@/assets/media/nebula.webp'
 import memcard from '@/assets/media/memcard.webp'
 import { useDemoPlayer } from '@/hooks/useDemoPlayer'
 import { ordinal } from '@/lib/format'
 import { HomeNetwork } from './HomeNetwork'
+import { NebulaStill } from './Nebula'
 import { GameCollection } from './GameCollection'
 import styles from './PersonalProjects.module.css'
 
@@ -47,7 +47,7 @@ export function ProjectScene({ project, position, labels, technologiesLabel }: P
           <h3 id={id + '-title'}>{title.lead}<em>{title.accent}</em></h3>
         </div>
         <div className={styles.stage}>
-          <Image src={nebula} alt="" className={styles.galaxy} unoptimized />
+          <NebulaStill className={styles.galaxy} />
           <button ref={stage} type="button" className={styles.art} aria-label={control + ' · ' + name}
             data-active={started} onClick={toggle}>
             {visuals[id](step)}

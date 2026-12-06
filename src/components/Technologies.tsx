@@ -1,10 +1,9 @@
 'use client'
 
-import Image from 'next/image'
-import nebula from '@/assets/media/nebula.webp'
 import { useState } from 'react'
 import type { LocalizedPortfolio } from '@/content/portfolio'
 import type { Dictionary } from '@/i18n/dictionaries'
+import { NebulaStill } from './Nebula'
 import { ParticleWord } from './ParticleWord'
 import styles from './Technologies.module.css'
 
@@ -22,8 +21,8 @@ export function Technologies({ groups, skills, dict }: Props) {
           <h2 id="tech-title" className="section-title">{dict.career.technologies}</h2>
           <div className={styles.sky}>
             <div className={styles.halo} style={{ transform: 'rotate(' + ((index * 23) % 57 - 21) + 'deg)' }}>
-              <Image src={nebula} alt="" unoptimized />
-              <Image src={nebula} alt="" unoptimized />
+              <NebulaStill />
+              <NebulaStill />
             </div>
             <div className={styles.word}>
               <ParticleWord word={active} />

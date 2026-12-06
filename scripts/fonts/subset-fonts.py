@@ -26,10 +26,15 @@ FONTS = [
         "out": OUT / "Geist-Subset.woff2",
         "axes": {"wght": (400, 600)},
     },
+    {
+        "src": ROOT / "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+        "out": OUT / "InstrumentSerif-Italic-Subset.woff2",
+        "axes": None,
+    },
 ]
 
 
-def build(src: Path, out: Path, axes: dict) -> None:
+def build(src: Path, out: Path, axes: dict | None) -> None:
     font = TTFont(src, lazy=False)
     options = subset.Options()
     options.flavor = "woff2"
@@ -39,7 +44,8 @@ def build(src: Path, out: Path, axes: dict) -> None:
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=subset.parse_unicodes(UNICODES))
     subsetter.subset(font)
-    font = instancer.instantiateVariableFont(font, axes)
+    if axes:
+        font = instancer.instantiateVariableFont(font, axes)
     font.flavor = "woff2"
     font.save(out)
     print(f"{out.name}: {out.stat().st_size / 1024:.1f} KiB")

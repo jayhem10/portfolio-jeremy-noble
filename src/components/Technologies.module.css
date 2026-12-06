@@ -41,6 +41,7 @@
   border:0;
   color:var(--ink-soft);
   min-height:clamp(1.84rem,4.4svh,3.4rem);
+  min-width:24px;
   margin-right:.78em;
   padding:0;
   text-align:left;

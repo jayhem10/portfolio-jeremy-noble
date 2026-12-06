@@ -13,6 +13,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { getPortfolio } from '@/content/portfolio'
 import { isLocale, locales } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
+import { serializeJsonLd, structuredData } from '@/lib/structuredData'
 
 export const dynamic = 'force-static'
 
@@ -26,6 +27,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData(lang, content, dict)) }} />
       <SiteHeader locale={lang} otherLocale={otherLocale} personal={content.personal} dict={dict} />
       <main id="main" tabIndex={-1}>
         <Hero content={content} dict={dict} />
