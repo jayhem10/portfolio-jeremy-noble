@@ -77,7 +77,7 @@
   .choice .arrow { opacity:.76; transform:rotate(90deg); }
   .choice:has(:checked) .arrow { opacity:1; transform:rotate(0deg); }
   .entry:has(:checked) .detail { gap:1rem; padding-bottom:2rem; }
-  .detail svg { height:clamp(10rem,53vw,17rem); }
+  .detail svg { height:auto; aspect-ratio:680 / 500; }
 }
 @media(prefers-reduced-motion:reduce) {
   .detail figure, .story { animation:none; }

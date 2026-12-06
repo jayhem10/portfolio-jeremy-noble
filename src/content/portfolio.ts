@@ -6,7 +6,7 @@ import { skills, type Skill } from './skills'
 
 type ProjectMedia = {
   alt: Localized
-  kind: 'systems' | 'flow' | 'map' | 'access' | 'volume' | 'assistant'
+  kind: 'pricing' | 'sync' | 'assistant' | 'imports' | 'map' | 'invoices'
 }
 
 type Project = {
@@ -81,7 +81,24 @@ const portfolio = {
         en: 'Two companies can buy the same product at different prices. I connected search and cart to commercial agreements so buyers see the right offers and negotiated prices.',
       },
       technologies: ['Vue.js', 'Symfony', 'API Platform'],
-      media: { kind: 'systems', alt: { fr: 'Modules lumineux assemblés en une structure isométrique.', en: 'Luminous modules forming an isometric structure.' } },
+      media: {
+        kind: 'pricing',
+        alt: { fr: 'Deux clients reliés au même produit par leur accord obtiennent chacun leur prix négocié.', en: 'Two buyers reach the same product through their agreements and each gets a negotiated price.' },
+      },
+    },
+    {
+      id: 'back-office',
+      focus: { fr: 'Un changement, propagé partout', en: 'One change, synced everywhere' },
+      title: { fr: 'Back-office et synchronisation', en: 'Back office and data sync' },
+      summary: {
+        fr: 'Je développe le back-office qui gère les entreprises clientes, leurs filiales, leurs accords et leurs droits. Un changement sur un groupe s’applique à ses filiales, puis se synchronise en arrière-plan avec le CRM, la marketplace et les partenaires. Les droits sont vérifiés côté serveur et chaque opération est tracée.',
+        en: 'I build the back office that manages client companies, their subsidiaries, agreements and access rights. A change on a group applies to its subsidiaries, then syncs in the background with the CRM, the marketplace and partners. Permissions are checked on the server and every operation is logged.',
+      },
+      technologies: ['Symfony', 'API Platform', 'Messenger', 'Vue.js'],
+      media: {
+        kind: 'sync',
+        alt: { fr: 'Un droit activé sur un groupe se propage à ses filiales, puis se synchronise avec le CRM, la marketplace et une API, avec un historique.', en: 'A right enabled on a group spreads to its subsidiaries, then syncs with the CRM, the marketplace and an API, with an audit log.' },
+      },
     },
     {
       id: 'ai-assistant',
@@ -93,18 +110,10 @@ const portfolio = {
       },
       technologies: ['PHP', 'Symfony', 'MCP SDK'],
       leadsToMcp: true,
-      media: { kind: 'assistant', alt: { fr: 'Trois flux de points relient un noyau lumineux à ses outils.', en: 'Three streams of dots connect a luminous core to its tools.' } },
-    },
-    {
-      id: 'access-management',
-      focus: { fr: 'Gérer les droits de plusieurs comptes', en: 'Control access across many accounts' },
-      title: { fr: 'Sécurité et accès', en: 'Security and access' },
-      summary: {
-        fr: 'Je vérifie les permissions côté serveur. Pour modifier les droits de plusieurs comptes à la fois, j’ai prévu une sélection vérifiable, des exceptions et un bilan des changements.',
-        en: 'I check permissions on the server. When changing access across many accounts, teams can review the selection, exclude exceptions and check which changes went through.',
+      media: {
+        kind: 'assistant',
+        alt: { fr: 'Une question passe par un assistant vers un outil MCP en lecture seule, qui consulte les données et renvoie une réponse signalant une anomalie.', en: 'A question goes through an assistant to a read-only MCP tool, which queries the data and returns an answer flagging an anomaly.' },
       },
-      technologies: ['Symfony', 'Messenger', 'Vue.js'],
-      media: { kind: 'access', alt: { fr: 'Des anneaux concentriques s’alignent autour d’une serrure.', en: 'Concentric rings align around a keyhole.' } },
     },
     {
       id: 'volume',
@@ -115,7 +124,10 @@ const portfolio = {
         en: 'I process CSV imports in background batches. For Excel exports, I stream rows into a formatted template. This limits memory use and lets the team keep working.',
       },
       technologies: ['Symfony Messenger', 'Doctrine', 'CSV', 'XLSX'],
-      media: { kind: 'volume', alt: { fr: 'Des rangées de points traversent une grille par vagues.', en: 'Rows of dots travel through a grid in waves.' } },
+      media: {
+        kind: 'imports',
+        alt: { fr: 'Un fichier CSV de 120 000 lignes est découpé en lots traités en parallèle, pendant qu’un tableur XLSX mis en forme se remplit.', en: 'A 120,000-row CSV file is split into batches processed in parallel while a formatted XLSX sheet fills up.' },
+      },
     },
     {
       id: 'partner-map',
@@ -126,7 +138,10 @@ const portfolio = {
         en: 'I brought several networks together on one map. On a phone or desktop, users can search by address, filter branches and find nearby locations.',
       },
       technologies: ['Vue.js', 'TypeScript', 'Leaflet'],
-      media: { kind: 'map', alt: { fr: 'Des points lumineux émergent d’un relief en lignes de niveau.', en: 'Glowing locations on a contoured landscape.' } },
+      media: {
+        kind: 'map',
+        alt: { fr: 'Une carte filtre les agences par réseau, localise l’utilisateur et trace l’itinéraire vers l’agence la plus proche, à 1,2 km.', en: 'A map filters branches by network, locates the user and routes to the nearest branch, 1.2 km away.' },
+      },
     },
     {
       id: 'api-integrations',
@@ -137,7 +152,10 @@ const portfolio = {
         en: 'I integrated invoice recognition to fill in suppliers, amounts and line items automatically. Teams can review and correct the data before export.',
       },
       technologies: ['PHP', 'Symfony', 'Mindee OCR'],
-      media: { kind: 'flow', alt: { fr: 'Des flux de points se rejoignent puis se séparent en lignes ordonnées.', en: 'Streams of dots converge and separate into ordered lines.' } },
+      media: {
+        kind: 'invoices',
+        alt: { fr: 'Une facture est lue automatiquement, ses champs sont préremplis et un montant douteux est corrigé avant validation.', en: 'An invoice is read automatically, its fields are pre-filled and a doubtful total is corrected before approval.' },
+      },
     },
   ],
   mcp: {

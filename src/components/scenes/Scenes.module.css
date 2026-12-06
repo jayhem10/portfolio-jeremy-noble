@@ -1,0 +1,85 @@
+/*
+ * Scenes share one timeline: --t runs from 0 to 1 per loop. Each element declares when it enters
+ * with --at (and --span for motion). Without motion, --t stays at the resting value and every
+ * scene shows its completed state.
+ */
+@property --t {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.94;
+}
+
+.scene {
+  --t: 0.94;
+  --ink: #f3f4ff;
+  --soft: #aeb3d6;
+  --hl: #b5b6ff;
+  --warn: #ffc78a;
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene { animation: timeline 11s linear infinite; }
+}
+
+@keyframes timeline {
+  from { --t: 0; }
+  to { --t: 1; }
+}
+
+/* Progress of an element within its own window, from 0 to 1. */
+.in, .pop, .grow, .slide, .comet, .fade, .between {
+  --p: clamp(0, (var(--t) - var(--at, 0)) / var(--span, 0.06), 1);
+  --out: clamp(0, (0.985 - var(--t)) * 40, 1);
+}
+
+.in { opacity: min(var(--p), var(--out)); }
+.fade { opacity: calc(1 - 0.75 * var(--p)); }
+.pop {
+  opacity: min(var(--p), var(--out));
+  transform: scale(calc(0.55 + 0.45 * var(--p)));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.grow {
+  opacity: var(--out);
+  transform: scaleX(var(--p));
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.slide { transform: translate(calc(var(--p) * var(--dx, 0px)), calc(var(--p) * var(--dy, 0px))); }
+/* Visible from --at until --until. */
+.between { opacity: min(var(--p), clamp(0, (var(--until) - var(--t)) / 0.03, 1)); }
+/* Moves by (--dx, --dy) while fading in at the start and out at the end of its window. */
+.travel {
+  --p: clamp(0, (var(--t) - var(--at, 0)) / var(--span, 0.06), 1);
+  transform: translate(calc(var(--p) * var(--dx, 0px)), calc(var(--p) * var(--dy, 0px)));
+  opacity: min(1, var(--p) * 8, (1 - var(--p)) * 8);
+}
+/* A short dash travelling along a path normalised with pathLength="100". */
+.comet {
+  stroke-dasharray: 8 200;
+  stroke-dashoffset: calc(8 - var(--p) * 108);
+  stroke-linecap: round;
+}
+
+.card { fill: #12162f; stroke: #c2d3ff; stroke-width: 1.5; }
+.panel { fill: #171b3d; stroke: #5d66c9; stroke-width: 1.2; }
+.link { stroke: #8f97ff; stroke-width: 2.2; stroke-dasharray: 1 7; stroke-linecap: round; opacity: 0.75; }
+.signal { stroke: #fff; stroke-width: 5; }
+.bar { fill: #5d66c9; }
+.bright { fill: var(--hl); }
+.text { fill: var(--ink); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; }
+.mono { fill: var(--hl); font: 18px var(--font-mono); }
+.small { fill: var(--soft); font-size: 17px; }
+.warn { fill: var(--warn); }
+.check { stroke: var(--hl); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.zone { fill: #b5b6ff14; stroke: #b5b6ff; stroke-width: 2; stroke-dasharray: 6 5; }
+.halo { fill: none; stroke: #b3baff; stroke-width: 2; stroke-dasharray: 2 6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin { animation: spin 6s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .breathe { animation: breathe 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes spin { to { rotate: 1turn; } }
+  @keyframes breathe { 50% { scale: 1.08; opacity: 0.7; } }
+}

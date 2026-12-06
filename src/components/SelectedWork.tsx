@@ -1,5 +1,6 @@
 import type { Dictionary } from '@/i18n/dictionaries'
 import type { LocalizedProject } from '@/content/portfolio'
+import type { Locale } from '@/i18n/config'
 import { ordinal } from '@/lib/format'
 
 import { AccentLastWord } from './AccentLastWord'
@@ -7,9 +8,9 @@ import { ProjectPicture } from './ProjectPicture'
 import { WorkGallery } from './WorkGallery'
 import styles from './SelectedWork.module.css'
 
-type Props = { projects: readonly LocalizedProject[]; dict: Dictionary }
+type Props = { projects: readonly LocalizedProject[]; locale: Locale; dict: Dictionary }
 
-export function SelectedWork({ projects, dict }: Props) {
+export function SelectedWork({ projects, locale, dict }: Props) {
   const { work, sections, career } = dict
 
   return (
@@ -31,7 +32,7 @@ export function SelectedWork({ projects, dict }: Props) {
                 </label>
               </h3>
               <div className={styles.detail}>
-                <figure><ProjectPicture media={media} /></figure>
+                <figure><ProjectPicture media={media} locale={locale} /></figure>
                 <div className={styles.story}>
                   <p id={id + '-summary'}>{summary}</p>
                   <ul aria-label={career.technologies}>

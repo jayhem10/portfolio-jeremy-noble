@@ -179,7 +179,7 @@ test.describe('robustness', () => {
     test('the name, projects, career and links are readable', async ({ page }) => {
       await page.goto('/')
       await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Jérémy Noble')
-      for (const title of ['Marketplace B2B', 'Assistants IA', 'Sécurité et accès', 'Automatisation']) {
+      for (const title of ['Marketplace B2B', 'Back-office et synchronisation', 'Assistants IA', 'Automatisation']) {
         await expect(page.getByRole('heading', { level: 3, name: title })).toHaveCount(1)
       }
       await expect(page.locator('#projets')).toContainText('accords commerciaux')
@@ -212,6 +212,18 @@ test('contact skips intermediate sections and preserves keyboard focus', async (
   await expect(page.locator('#contact')).toBeFocused()
   await expect(page.locator('#contact-title')).toBeInViewport()
   await expect(page.locator('body > canvas')).toBeHidden()
+})
+
+test('project scenes format prices and distances for the page language', async ({ page }) => {
+  for (const [path, section, price, distance] of [
+    ['/', '#projets', '12,40\u00a0€', '1,2\u00a0km'],
+    ['/en', '#work', '€12.40', '1.2 km'],
+  ] as const) {
+    await page.goto(path)
+    const figures = page.locator(`${section} figure`)
+    await expect(figures.first()).toContainText(price)
+    await expect(figures.nth(4)).toContainText(distance)
+  }
 })
 
 test('the current employer appears in both career timelines', async ({ page }) => {

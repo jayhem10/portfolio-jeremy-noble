@@ -31,7 +31,7 @@ export default async function HomePage({ params }: PageProps<'/[lang]'>) {
       <SiteHeader locale={lang} otherLocale={otherLocale} personal={content.personal} dict={dict} />
       <main id="main" tabIndex={-1}>
         <Hero content={content} dict={dict} />
-        <SelectedWork projects={content.projects} dict={dict} />
+        <SelectedWork projects={content.projects} locale={lang} dict={dict} />
         <Architecture phases={content.phases} dict={dict} />
         <PersonalProjects projects={content.personal} dict={dict} />
         <McpProject project={content.mcp} dict={dict} />

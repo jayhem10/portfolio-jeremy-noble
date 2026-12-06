@@ -39,14 +39,14 @@ Avant le premier `pnpm test:e2e`, installer les navigateurs : `pnpm exec playwri
 Le nuage de points de l’accueil est précalculé. Les fichiers générés sont inclus dans le dépôt : aucun calcul n’est nécessaire au déploiement.
 
 - La nébuleuse est générée mathématiquement. Exécutez `pnpm media:nebula` puis `pnpm media:images` pour reconstruire les médias.
-- Les illustrations de MemCard et HomeHub ont été créées avec ImageGen. Les illustrations des réalisations sont produites en SVG dans `ProjectPicture.tsx`. Les polices Geist et Instrument Serif sont hébergées avec leurs licences dans `src/assets/fonts/`. Les sous-ensembles WOFF2 se régénèrent avec `scripts/fonts/subset-fonts.py` à partir des paquets `geist` et `@fontsource/instrument-serif`.
+- Les illustrations de MemCard et HomeHub ont été créées avec ImageGen. Les réalisations sont illustrées par des scènes SVG animées dans `src/components/scenes/`. Les polices Geist et Instrument Serif sont hébergées avec leurs licences dans `src/assets/fonts/`. Les sous-ensembles WOFF2 se régénèrent avec `scripts/fonts/subset-fonts.py` à partir des paquets `geist` et `@fontsource/instrument-serif`.
 
 ## Déployer sur Vercel
 
 1. Poussez le dépôt sur GitHub, puis cliquez sur **Add New → Project** dans Vercel et importez le dépôt. Conservez le preset **Next.js** et les commandes par défaut.
 2. Dans **Settings → Build & Deployment → Node.js Version**, choisissez **24.x**. Le champ `engines` le déclare déjà.
 3. Pour que Vercel utilise pnpm 12 tel que déclaré dans `packageManager`, ajoutez la variable d’environnement `ENABLE_EXPERIMENTAL_COREPACK=1` dans tous les environnements.
-4. Le premier déploiement est une **Preview**. Vérifiez la page d’accueil et `/en`, les liens, les six compositions SVG, les cinq thèmes du MCP, la console du navigateur et la balise `<meta name="robots" content="noindex, nofollow">`.
+4. Le premier déploiement est une **Preview**. Vérifiez la page d’accueil et `/en`, les liens, les six scènes animées des réalisations, les cinq thèmes du MCP, la console du navigateur et la balise `<meta name="robots" content="noindex, nofollow">`.
 5. **Production** : ajoutez le domaine final dans **Settings → Domains**. Renseignez ensuite `SITE_URL=https://votre-domaine` (sans `/` final) pour l’environnement **Production** uniquement, puis redéployez.
    - Le site n’est indexable que si `SITE_URL` est défini **et** `VERCEL_ENV=production`. En local et sur les previews, la page porte `noindex` et `robots.txt` bloque l’exploration.
    - Une fois en ligne, vérifiez la canonique, `https://votre-domaine/sitemap.xml` (`/` et `/en` avec `hreflang`), `robots.txt` et l’aperçu de partage, par exemple avec l’inspecteur de publications LinkedIn.
@@ -57,6 +57,7 @@ La page assemble des composants serveur et réserve le JavaScript aux interactio
 
 - `Nebula` affiche l’image fixe (`NebulaStill`, partagée par tous les usages pour un seul téléchargement) puis lance `renderNebula` avec WebGL 2 à l’approche de la section. Sans GPU (rendu logiciel), le contexte est refusé et l’image fixe reste. Le rendu se met en pause hors champ. La réduction des animations conserve l’image fixe.
 - `WorkGallery` présente six réalisations sélectionnables avec des boutons radio natifs. Le choix reste accessible sans JavaScript.
+- Chaque réalisation a sa scène (`src/components/scenes/`), choisie par `ProjectPicture` selon `media.kind`. Une seule variable CSS `--t` (0 → 1, en boucle) pilote la scène : chaque élément déclare son instant d’entrée avec `at(début, durée)`. Sans animation, `--t` reste à sa valeur de repos et la scène s’affiche terminée. Les prix et distances suivent la langue de la page (`Intl`).
 - `McpExplorer` présente cinq décisions de conception dans une carte à explorer librement. Les choix restent accessibles au clavier et sans JavaScript. Aucune requête ne part vers un serveur MCP réel.
 - `ProcessArt` mesure les titres et le bandeau fixe. Les mêmes positions servent aux liens, à l’étape sélectionnée et à la progression du tracé SVG.
 - `SectionMenu` suit la section courante et gère la fermeture du menu tactile et la touche Échap.
