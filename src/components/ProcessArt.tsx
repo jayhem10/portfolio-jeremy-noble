@@ -13,6 +13,7 @@ export function ProcessArt() {
     const list = stage?.nextElementSibling
     if (!canvas || !stage || !(list instanceof HTMLOListElement)) return
     const steps = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'))
+    const nav = stage.querySelector('nav')
     const links = stage.querySelectorAll('nav a')
     const flight = createFlight(canvas)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -22,6 +23,14 @@ export function ProcessArt() {
     let visible = false
     let lastProgress = -1
     let offsets: number[] = []
+
+    // On small screens, sticky elements (the whole stage, or the index and the flight) cover the top of the steps.
+    const stickyOverlap = () => Math.max(0, ...[stage, nav, canvas].map((element) => {
+      if (!element) return 0
+      const style = getComputedStyle(element)
+      if (style.display === 'contents' || style.position !== 'sticky') return 0
+      return (parseFloat(style.top) || 0) + element.getBoundingClientRect().height
+    }))
 
     // Use the exact same destination for native anchor links, the flight and the selected number.
     const render = () => {
@@ -49,8 +58,7 @@ export function ProcessArt() {
     const measure = () => {
       flight?.resize()
       const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
-      const sticky = compact.matches && getComputedStyle(stage).position === 'sticky'
-      const overlap = sticky ? stage.getBoundingClientRect().height : 0
+      const overlap = compact.matches ? stickyOverlap() : 0
       const viewport = innerHeight - inset - overlap
       const heights = steps.map(item => item.getBoundingClientRect().height)
       const gaps = heights.map(height => compact.matches ? 0 : Math.max(0, (viewport - height) / 2))
@@ -67,7 +75,7 @@ export function ProcessArt() {
       if (visible) schedule()
     })
     const resize = new ResizeObserver(measure)
-    resize.observe(stage)
+    for (const element of [stage, canvas, nav]) if (element) resize.observe(element)
     steps.forEach(step => resize.observe(step))
     observer.observe(list)
     reduced.addEventListener('change', measure)

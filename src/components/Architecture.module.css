@@ -93,6 +93,39 @@
   .step { scroll-margin-top: 0; }
 }
 
+/*
+ * Portrait phones: the index and a full-bleed band showing the flight stick under each other;
+ * the steps scroll beneath and fade into the band.
+ */
+@media (max-width: 899px) and (min-height: 601px) {
+  .layout { display: flex; flex-direction: column; }
+  .stage { display: contents; position: static; }
+  .title { order: 0; padding-top: 1.6rem; }
+  .index {
+    order: 1;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin-top: 1rem;
+    background: #dbdeff;
+  }
+  .art {
+    --band: clamp(12rem, 30svh, 18rem);
+    order: 2;
+    position: sticky;
+    top: var(--tap);
+    z-index: 2;
+    display: block;
+    width: calc(100% + 2 * var(--margin));
+    height: var(--band);
+    margin-inline: calc(-1 * var(--margin));
+    pointer-events: none;
+    background: #dbdeff;
+    mask-image: linear-gradient(#000 74%, transparent);
+  }
+  .steps { order: 3; position: relative; z-index: 1; }
+}
+
 @media (min-width: 900px) and (min-height: 601px) {
   .step { min-height: 100svh; scroll-snap-align: start; }
   .steps { padding-block: 0; }
