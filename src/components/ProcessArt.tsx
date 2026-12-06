@@ -26,11 +26,11 @@ export function ProcessArt() {
     let active = -1
     let offsets: number[] = []
 
-    // On phones the cloud forms as the title reaches the upper third, where it is read, and streaks away as it leaves.
+    // On phones the cloud starts moving as it enters and forms near the middle of the viewport.
     const titlePosition = () => {
-      const box = stage.getBoundingClientRect()
-      const offset = (innerHeight * 0.3 - (box.top + box.height / 2)) / innerHeight
-      return Math.max(-0.45, Math.min(0.45, offset * 1.1))
+      const box = canvas.getBoundingClientRect()
+      const offset = (innerHeight * 0.45 - (box.top + box.height / 2)) / innerHeight
+      return Math.max(-0.45, Math.min(0.45, offset * 0.65))
     }
 
     // Use the exact same destination for native anchor links, the flight and the selected number.

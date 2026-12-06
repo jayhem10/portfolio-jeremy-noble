@@ -75,6 +75,26 @@ test.describe('home page (fr)', () => {
     await expect(page.locator('#projets')).toContainText('XLSX')
   })
 
+  test('mobile process and technology headings remain compact and readable', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'These layouts are specific to phones.')
+    await page.setViewportSize({ width: 390, height: 844 })
+    for (const path of ['/', '/en']) {
+      await page.goto(path)
+      const process = page.locator('#architecture')
+      const title = await process.locator('h2').boundingBox()
+      const firstStep = await process.locator('li span').first().boundingBox()
+      expect(title).not.toBeNull()
+      expect(firstStep).not.toBeNull()
+      expect(firstStep!.y - (title!.y + title!.height)).toBeLessThan(125)
+      const sizes = await page.evaluate(() => ({
+        technology: parseFloat(getComputedStyle(document.querySelector('#tech-title')!).fontSize),
+        projects: parseFloat(getComputedStyle(document.querySelector('main section h2')!).fontSize),
+      }))
+      expect(sizes.technology).toBeGreaterThanOrEqual(sizes.projects)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    }
+  })
+
   test('MCP topics are independent and keyboard accessible', async ({ page }) => {
     await page.goto('/#mcp')
     const group = page.getByRole('group', { name: 'Choisissez un thème à explorer' })
